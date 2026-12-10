@@ -1,91 +1,127 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>web world - coming soon</title>
-        <link rel="icon" id="favicon" type="image/x-icon" href="favicon-light.ico">
+        <title>deccan.rocks</title>
+        <link rel="icon" id="favicon" type="image/x-icon" href="images/favicon.ico">
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <meta charset="UTF-8">
+
         <style>
+            @font-face {
+                font-family: 'Tiny 5';
+                src: url('Tiny5-Regular.ttf');
+            }
+
+            /* @font-face {
+                font-family: 'Timetwist Bold';
+                src: url('Timetwist-Bold.ttf');
+            } */
+
             * {
                 margin: 0;
                 padding: 0;
             }
 
-            html {
-                height: 100%;
-                width: 100%;
-            }
-
             body {
-                background-image: url('space4.png');
-                width: 100%;
-                height: 100%;
-            }
-
-            .container {
-                width: 100%;
-                height: 100%;
-
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
+                height: 100vh;
+                width: 100vw;
             }
 
             p {
-                font-size: 2rem;
-                color: white;
-                text-align: center;
-                margin: 1rem 0;
+                font-family: 'Tiny 5';
+                font-size: 2em;
             }
 
-            img {
-                height: 5rem;
+            @media only screen and (max-width:960px) {
+                #right {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+                    gap: 1.5em;
+
+                    width: 90%;
+
+                    padding: 0 5vw 0 5vw;
+                }
+
+                .container {
+                    height: 100%;
+                    width: 100%;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+
+                    gap: 5vw;
+                }
+
+                p {
+                    font-family: 'Tiny 5';
+                    font-size: 2em;
+                    text-align: center;
+                }
+            }
+
+            @media only screen and (min-width:961px) {
+                #right {
+                    display: flex;
+                    justify-content: center;
+                    align-items: start  ;
+                    flex-direction: column;
+                    gap: 1.5em;
+
+                    height: 100%;
+                    width: 35%;
+                }
+
+                .container {
+                    height: 100%;
+                    width: 100%;
+
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    gap: 5vw;
+                }
+
+                p {
+                    font-family: 'Tiny 5';
+                    font-size: 2em;
+                }
+            }
+
+            #construction {
+                height: min(50vw, 50vh);
+                width: min(50vw, 50vh);
+
+                image-rendering: pixelated;
+            }
+
+            /* h1 {
+                font-family: 'Timetwist Bold';
+                font-size: 2.5rem;
+                width: 100%;
+            } */
+
+            #sorry {
+                min-height: 3em;
+                image-rendering: pixelated;
             }
         </style>
     </head>
     <body>
         <div class="container">
-            <p><b>THIS WEBSITE IS UNDER CONSTRUCTION!!!</b></p>
-            <img src="construction.gif"/>
-	    <p id="quip">If you have JavaScript disabled (or you really did check out Lynx)...<br/>Hello! Enjoy your stay. Though, you're missing out.</p>
+            <img id="construction" src="construction.gif" draggable="false"/>
+            <div id="right">
+                <!-- i don't have the license to redistribute this font... -->
+                <img id="sorry" src="sorry.png" draggable="false"/>
+                <!-- <h1>sorry...<br/></h1> -->
+                <p>this website is <b>under construction</b>!</p>
+                <p>feel free to hang out a while! or, you know, just come back later.</p>
+            </div>
         </div>
-
-        <script>
-            const quips = [
-                "Keep refreshing! One day, it'll work!",
-                "If you're lost, try <a href='https://google.com'>google.com</a>.<br/>If you're lost and hate AI, try <a href='https://noai.duckduckgo.com'>duckduckgo.com</a>.",
-                "Oops! I rm -rf'd all my code and have to start over.",
-                "This page took 4 and a half months to make.",
-                "It's dangerous to enter active construction sites.<br/>You should probably leave.",
-                "Made with Grok. Just kidding. Made with hate for Grok.",
-                "Help! I'm trapped in this website!",
-                "Your IP address is: between 0.0.0.0 and 255.255.255.255.",
-                "Sent from my iPhone.",
-                "Congratulations! You are the 100th visitor!<br/>Well, I'm not really sure. I haven't been counting.",
-                "Whenever you look at a datacenter, in a way, you're \"cloud\" gazing!<br/>\"Ooh, that one looks like a waste of water and energy!\"",
-                "I give you permission to copy this code!<br/>But I don't give you permission to paste it.",
-                "Proudly developed on Hannah Montana Linux!",
-                "♫ Currently listening to: Women ♫",
-                "Your quota of 50 visits has been reached.<br/>Please consider our paid tier subscription.",
-                "Get off your phone. Instead, use your computer!",
-                "If you can read this, this text is visible, which is good.",
-                "Lorem ipsum dolor sit amet... whatever that means.",
-                "Click on me! Nothing will happen, but do it anyways!",
-                "This page was rated ★★★★★ by everyone ever.",
-                "If you like Chrome, try <a href='https://lynx.invisible-island.net/'>Lynx</a>.",
-                "hiiiiiiiiiii :D",
-                "Do you want anything to drink while you wait? Coffee? Tea?<br/>Okay, you might have to make it yourself.",
-                "Your time is precious.<br/>Please spend as much of it as possible on the internet!",
-                "Sorry. Couldn't think of anything funny. Just refresh.",
-                "Your computer needs a break. So consider--<br/>What? Turn it off? No, let it scroll reels.",
-                "Tip: This is a website.",
-                "Best viewed on a computer at a public library.",
-                "I had my packet sniffer thoroughly examine this website.<br/>Apparently, it smells like cherry blossoms.",
-                "I don't think we're really in space. I think it's just an image.",
-                "I feel like I've seen you before...",
-                "What are you waiting for? There's fun to be had!",
-                "You survived Costco getting rid of the churro.<br/>So, I think you'll be okay!"
-            ];
-            document.getElementById("quip").innerHTML = quips[Math.floor(Math.random() * quips.length)];
-        </script>
     </body>
 </html>

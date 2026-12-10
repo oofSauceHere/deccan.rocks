@@ -1,0 +1,124 @@
+@import "style.css";
+
+/* SCENE 1 */
+
+#kiwi_guava {
+    height: 5vh;
+    width: 5vh;
+    position: absolute;
+    bottom: calc(50vh - (2 * 5vh / 3));
+    right: 50px;
+    image-rendering: auto;
+}
+
+/* SCENE 2 */
+
+#guava_test {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    bottom: 30vh;
+    left: calc(37.5vw - 50px - 15vh);
+    z-index: 2;
+    --shadow-color: #888888;
+    --width: 50%;
+}
+
+.dark #guava_test {
+    --shadow-color: #00286d;
+}
+
+#kiwi_test {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    bottom: 30vh;
+    left: calc(37.5vw - 50px - 15vh);
+    animation: orbit 2.5s linear infinite, switch_layer 2.5s 0.625s steps(1, end) infinite;
+
+    --shadow-color: #aaaaaa;
+    --width: 25%
+}
+
+.dark #kiwi_test {
+    --shadow-color: #00286d;
+}
+
+@keyframes orbit {
+    from {
+        transform: rotateY(0) translateZ(10rem) rotateY(0);
+    }
+    to {
+        transform: rotateY(360deg) translateZ(10rem) rotateY(-360deg);
+    }
+}
+
+@keyframes switch_layer {
+    0% {
+        z-index: 1;
+    }
+    50% {
+        z-index: 3;
+    }
+    100% {
+        z-index: 1;
+    }
+}
+
+#kiwi_test img {
+    height: 100%;
+    width: 100%;
+    animation: flip 2.5s 0.625s steps(1, end) infinite;
+}
+
+@keyframes flip {
+    0% {
+        scale: -1 1 1;
+    }
+    50% {
+        scale: 1 1 1;
+    }
+    100% {
+        scale: -1 1 1;
+    }
+}
+
+/* SCENE 3 */
+
+#guava_test2 {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    bottom: 30vh;
+    left: calc(37.5vw - 50px - 30vh);
+    z-index: 2;
+    --shadow-color: #888888;
+    --width: 50%;
+}
+
+.dark #guava_test2 {
+    --shadow-color: #00286d;
+}
+
+#kiwi_test2 {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    bottom: 30vh;
+    left: calc(37.5vw - 50px);
+
+    --shadow-color: #aaaaaa;
+    --width: 25%
+}
+
+.dark #kiwi_test2 {
+    --shadow-color: #00286d;
+}
+
+#olive {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    top: 0;
+    left: calc(37.5vw - 50px - 15vh);
+}

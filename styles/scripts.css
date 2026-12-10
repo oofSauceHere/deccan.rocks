@@ -1,0 +1,97 @@
+@import "style.css";
+
+#scriptsscene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#tv {
+    width: calc(75%);
+    /* height: 100%; */
+    aspect-ratio: 4 / 3;
+    background-color: black;
+    position: absolute;
+    /* border-left: 50vw solid black; */
+    /* border-right: 50vw solid black; */
+
+    perspective: 600px;
+    overflow: hidden;
+}
+
+#menu {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background-image: linear-gradient(to bottom, #1d97c5, #133361);
+    display: block;
+    perspective: inherit;
+}
+
+#options {
+    height: 60%;
+    width: 40%;
+    position: absolute;
+    left: 30%;
+    top: 20%;
+}
+
+#options h2, #options h3 {
+    width: 100%;
+}
+
+#options h2 {
+    text-align: right;
+}
+
+#options h3 {
+    color: var(--light-accent);
+    font-family: 'Tiny 5';
+    font-size: 1.5rem;
+    cursor: var(--pointer);
+}
+
+#dvdtitle {
+    width: 5%;
+    height: 100%;
+    position: absolute;
+    left: 15%;
+    background-color: #133361;
+}
+
+#dvdtitle > h1 {
+    font-family: Timetwist;
+    color: white;
+    margin: 0;
+    line-height: 100%;
+    transform-origin: top left;
+    transform: rotate(-90deg) translateY(-50%) translateX(-600%);
+    font-size: 2.5vw;
+}
+
+#dvd {
+    height: 50%;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    transform: rotateX(60deg);
+    right: -10%;
+    bottom: 0;
+    animation: spin2 10s linear infinite reverse;
+}
+
+#screensaver {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    perspective: inherit;
+}
+
+#logo {
+    width: 15vw;
+    aspect-ratio: 3 / 2;
+    position: absolute;
+    animation: spin2 10s linear infinite reverse;
+}

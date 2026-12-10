@@ -1,0 +1,64 @@
+@import "style.css";
+
+#plane {
+    height: 30vh;
+    width: 30vh;
+    position: absolute;
+    bottom: 30vh;
+    right: calc((100% - 30vh - (8.5 * 90vh / 11))/2);
+    z-index: 2;
+    --shadow-color: #888888;
+    --width: 75%;
+}
+
+.dark #plane {
+    --shadow-color: #00286d;
+}
+
+#contactform {
+    height: calc(90vh - 50px);
+    width: calc(8.5 * 90vh / 11 - 50px);
+    position: absolute;
+    top: calc(5vh - 5px);
+    background-color: white;
+    border: 5px solid #9badb7;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#contactform > input, #contactform > textarea {
+    height: 2rem;
+    width: 100%;
+    border: none;
+    border-bottom: 5px dashed #9badb7;
+    outline: none;
+    font-family: 'FS Pixel Sans';
+    font-size: 2rem;
+    cursor: var(--typer);
+}
+
+#contactform > textarea {
+    height: calc(90vh - 50px - 7rem);
+    width: 100%;
+    resize: none;
+    border: none;
+    border-bottom: 5px dashed #9badb7;
+    outline: none;
+    font-family: 'FS Pixel Sans';
+    font-size: 2rem;
+    cursor: var(--typer);
+}
+
+#connect {
+    height: 0;
+    width: calc(75vw - 100px - 50px - 30vh - 50px - (8.5 * 90vh / 11) - 50px - 10px);
+    position: absolute;
+    bottom: 45vh;
+    /* bottom: 40vh; */
+    right: calc(100px + 30vh);
+    border: 5px dashed #9badb7;
+    text-align: center;
+    line-height: 1rem;
+}

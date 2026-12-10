@@ -1,0 +1,110 @@
+@import "style.css";
+
+#notes {
+    height: 100%;
+    width: 100%;
+}
+
+.note {
+    width: 30vh;
+    aspect-ratio: 3 / 2;
+    position: absolute;
+    top: 250px;
+    left: 150px;
+    background-image: url("../images/envelope.png");
+    background-size: cover;
+    image-rendering: pixelated;
+    display: none;
+    
+    --carousel: hidden;
+}
+
+.note:hover {
+    transform: scale(110%);
+    cursor: var(--pointer);
+    --carousel: visible;
+}
+
+#entries {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    display: none;
+}
+
+.entry {
+    width: calc(75% - 10px);
+    aspect-ratio: 8.5 / 11;
+    background-color: white;
+    margin: 50px 12.5% 50px 12.5%;
+    border: 5px solid var(--accent);
+    display: none;
+}
+
+.header {
+    height: calc(8rem - 100px);
+    width: calc(100% - 100px);
+    background-color: var(--accent);
+    padding: 75px 50px 25px 50px;
+    display: flex;
+    align-items: center;
+}
+
+.header > h1 {
+    font-family: 'Timetwist';
+    color: white;
+    font-size: 2rem;
+}
+
+.words {
+    padding: 25px 50px 50px 50px;
+}
+
+.words > p {
+    font-family: 'FS Pixel Sans';
+    color: grey;
+    font-size: 2rem;
+    margin: 0;
+}
+
+#return:hover {
+    cursor: var(--pointer);
+}
+
+.carousel2 {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: var(--carousel);
+
+    animation: spin36 linear 7.5s infinite reverse;
+    transform-style: preserve-3d;
+}
+
+@keyframes spin36 {
+    0% {
+        transform: rotateZ(0deg);
+    }
+    100% {
+        transform: rotateZ(360deg);
+    }
+}
+
+.carouselletter2 {
+    font-family: 'Timetwist Bold';
+    font-size: 2.5rem;
+    position: absolute;
+
+    color: #bf0022;
+    transform: rotateZ(calc(var(--i)*15deg)) translateY(-15vh);
+    backface-visibility: hidden;
+}
+
+.dark .carouselletter2 {
+    color: #df0000;
+}

@@ -27,6 +27,11 @@
     src: url('../fonts/fs-pixel-sans-unicode-regular.regular.ttf');
 }
 
+@font-face {
+    font-family: 'Departure Mono';
+    src: url('../fonts/DepartureMono-Regular.otf');
+}
+
 /* GENERAL */
 
 :root {

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>deccan.rocks</title>
+        <link rel="icon" id="favicon" type="image/x-icon" href="favicon.ico">
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <meta charset="UTF-8">
+
+        <style>
+            @font-face {
+                font-family: 'Tiny 5';
+                src: url('Tiny5-Regular.ttf');
+            }
+
+            @font-face {
+                font-family: 'FS Pixel Sans';
+                src: url('fs-pixel-sans-unicode-regular.regular.ttf');
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                height: 100vh;
+                width: 100vw;
+            }
+            
+            .container {
+                height: 100%;
+                width: 100%;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            ul {
+                list-style: none;
+                position: absolute;
+            }
+
+            li {
+                font-family: 'Tiny 5';
+                font-size: 2em;
+                padding: 0 0.5em;
+            }
+
+            li:hover {
+                cursor: pointer;
+                background-color: black;
+                color: var(--accent);
+            }
+
+            #entries {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                overflow-y: scroll;
+                scrollbar-width: none;
+                display: none;
+            }
+
+            @media only screen and (max-width:960px) {
+                .entry {
+                    width: calc(100%);
+                    aspect-ratio: 8.5 / 11;
+                    background-color: white;
+                    display: none;
+                }
+            }
+
+            @media only screen and (min-width:961px) {
+                .entry {
+                    width: calc(50% - 10px);
+                    aspect-ratio: 8.5 / 11;
+                    background-color: white;
+                    margin: 50px 25% 50px 25%;
+                    border: 5px solid var(--accent);
+                    display: none;
+                }
+            }
+
+            .header {
+                min-height: calc(8rem - 100px);
+                width: calc(100% - 100px);
+                background-color: var(--accent);
+                padding: 75px 50px 25px 50px;
+                display: flex;
+                align-items: center;
+            }
+
+            .header > h1 {
+                font-family: 'Tiny 5';
+                color: white;
+                font-size: 3em;
+            }
+
+            .words {
+                padding: 25px 50px 50px 50px;
+            }
+
+            .words > p {
+                font-family: 'FS Pixel Sans';
+                color: grey;
+                font-size: 2em;
+                margin: 0;
+            }
+
+            #return:hover {
+                cursor: pointer;
+            }
+        </style>
+        <script defer>
+            function open_note(i) {
+                // document.getElementById("notes").style.display = "none";
+                document.getElementById("entries").style.display = "block";
+                document.querySelectorAll(".entry")[i].style.display = "block";
+                document.getElementById("entries").scrollTo({
+                    top: 0,
+                    behavior: "instant",
+                });
+                document.querySelectorAll(".entry")[i].animate([
+                    {
+                        transform: "translateY(-50px)",
+                        opacity: 0,
+                    }, {
+                        transform: "translateY(0)",
+                        opacity: 1,
+                    }
+                ], {
+                    duration: 500,  
+                    fill: "forwards",
+                    easing: "ease-out",
+                });
+            }
+
+            function go_back() {
+                // document.getElementById("notes").style.display = "block";
+                document.getElementById("entries").style.display = "none";
+                document.querySelectorAll(".entry").forEach(entry => {
+                    entry.style.display = "none";
+                });
+            }
+        </script>
+    </head>
+    <body>
+        <div class="container">
+            <ul>
+                <li style="--accent: #ff0000;" onclick="open_note(0);">the internet pt. 1</li>
+                <li style="--accent: #ff8000;" onclick="open_note(1);">the internet pt. 2</li>
+                <li style="--accent: #ffd500;" onclick="open_note(2);">the internet pt. 3</li>
+                <li style="--accent: #7cde00;" onclick="open_note(3);">the internet pt. 4</li>
+                <li style="--accent: #0099ff;" onclick="open_note(4);">the internet pt. 5</li>
+            </ul>
+
+            <div id="entries">
+                <div class="entry" style="--accent: #ff0000;">
+                    <div class="header">
+                        <h1>the internet pt. 1</h1>
+                    </div>
+                    <div class="words">
+                        <p>
+                            My YouTube feed is full of video essays and I’m losing my goddamn mind.
+                            <br/><br/>
+                            These people want me to click on their video so bad. It’s like they want to prove themselves to me. And this post was originally going to be about how I no longer want to click. But that would have been unfairly critical of a lot of things, and I’d rather be constructive. Luckily, I found the perfect thing.
+                            <br/><br/>
+                            ...along comes <i>Shiftless</i>, a not-very-well-known YouTube show on what seems like a nonexistent budget. But it’s about to be well-known, after this. Just kidding. Like 2 people are reading this.
+                            <br/><br/>
+                            As Mr. Sitcom, I have my qualms with the show. But I’m not here to criticise (as I’ve established). Besides, it’s earned enough of my respect for me to continue watching it. So I’d like to praise it.
+                            <br/><br/>
+                            It does a lot of sitcom stuff right. Number 1, of course: it’s funny. That’s a big one. Number 2: it does the <i>Seinfeld</i> thing of having multiple plots that converge at the end of an episode. I love to see this. I don’t know what it is about it, but it just makes an episode of TV way more satisfying to me when the two wacky situations going on collide and wrap each other up. Maybe the stories suddenly feel more purposeful, like they were building to this one thing.
+                            <br/><br/>
+                            Number 3 is that it gives moments space. It’s not afraid to have a slower scene. Making it stand out among a lot of YouTube content. And, generally, stuff on the internet.
+                            <br/><br/>
+                            Scrolling is exhausting. It’s a lot of rapid-fire content that wants to win your attention. I don’t feel the need to prove this to you, but if you did want an analysis, it wouldn’t take you long to find a video essay. There are a lot of video essays. They are also vying for your attention. So actually the whole internet is exhausting. You might find yourself wanting to watch something that isn’t so goddamn fast.
+                            <br/><br/>
+                            ...which is why, if I could, I would tell you to watch more TV, which you would have loved to hear from your parents 15 years ago (if you’re my age). Actually no. I <i>can</i> tell you to do that. It’s somehow better for you?
+                            <br/><br/>
+                            Slowing down the pace of things lets people actually think about what they’re watching. <i>Shiftless</i> isn’t exactly full of social commentary or anything, but it still benefits from careful thought because that just makes it more memorable. When things happen so fast, you just forget stuff. Plus, it’s comforting to just watch something funny that isn’t flexing its muscles every other second (and this is coming from someone who absolutely loves <i>Arrested Development</i>).
+                            <br/><br/>
+                            So what’s the point of this? Am I being paid to advertise? I wish...
+                            <br/><br/>
+                            The internet is addicting, but it drains you. It drains you when everyone wants your attention, and I know they have to do that because that’s how the <i>algorithm</i> works, but it’s always nice to find something that isn’t trying to prove itself to you. A passion project that stands on its own. When I watched <i>Shiftless</i> I felt like it was years too late, because the kind of stuff I grew up on was like this. Earnest, and (for lack of a better phrase or because I think it’s funny) nicotine-free.
+                            <br/><br/>
+                            The pilot of <i>Shiftless</i> has around 650K views. That’s a good sign. People still want to make things, not to prove something, but just for fun.
+                            <br/><br/>
+                            12/11/26
+                            <br/><br/>
+                            <span id="return" onclick="go_back();"><< Go back</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="entry" style="--accent: #ff8000;">
+                    <div class="header">
+                        <h1>the internet pt. 2</h1>
+                    </div>
+                    <div class="words">
+                        <p>
+                            I’m about to defend 6-7.
+                            <br/><br/>
+                            Don’t be alarmed! It’s okay. It’s going to be okay. But you’ll have to bear with me.
+                            <br/><br/>
+                            In middle school I was steeped in internet culture. It felt like my parents and I were speaking completely different languages sometimes. Their sense of humor wasn’t close to mine. And I remember seeing them watch <i>The Jeffersons</i> and writing it off without a second thought. Old stuff? That’s not funny. I’d much rather watch this video of Mario T-posing.
+                            <br/><br/>
+                            That was a hard thing to admit just then, but we’ll move past it.
+                            <br/><br/>
+                            I was laughing at a lot of stupid shit. And I knew it was stupid because none of it was jokes. It was just stupid abstract images and loud noises and an abject lack of setup or punchline. I used to say my sense of humor was “broken.”
+                            <br/><br/>
+                            It’s been a long time and clearly I feel differently. For one, I’ve come around on <i>The Jeffersons</i>. (Florence is my favorite!) But mostly I feel a new language barrier when I see things like 6-7 or Kirk-ification. Other people feel this more drastically, some not even much older than me, and I think they have stronger opinions on it. Like saying these memes are meaningless, maybe even going so far as to say Gen Z itself has no meaning.
+                            <br/><br/>
+                            I think this is silly.
+                            <br/><br/>
+                            People seem to think that we’ll never be able to rebuild a shared cultural identity because of how the internet filtered us all into these little subgroups. How can we bond over the same things when we don’t have the same things? Of course Gen Z memes don’t have some sort of central identity. They’re meaningless because the internet has robbed these kids of shared experience.
+                            <br/><br/>
+                            ...wait, what? You know we’re all in the same boat here, right?
+                            <br/><br/>
+                            Every Gen Z meme is either reflective of or responsible for a shared experience. Hey, remember Charlie Kirk? How could you forget? Yeah, we were all there for <i>that shit</i>.
+                            <br/><br/>
+                            Charlie Kirk was shot and killed and then people started AI generating his face onto everyone and everything. I know this is a distinct act from using the “We Are Charlie Kirk” song, but I’d argue the beginnings of both were satirical. We can make fun of the people who decide to put this bigoted podcaster up on such a high pedestal. We can make everyone Charlie Kirk. We can do something to him arguably worse than collectively forgetting him. We have immortalized him, like conservatives wanted, except not actually at all because now he’s a laughingstock. Strangely, this is rebellion, and rebellion is not meaningless. At a certain point it ceases to say anything <i>new</i>, but it is not meaningless. It’s the same reason “spiritually Israeli” is just a colloquialism nowadays. It’s a constant reminder of the pervasive anti-Israel attitude of today. If nothing else, its ubiquity is meaningful.
+                            <br/><br/>
+                            And yes, 6-7 has meaning too. I didn’t know this until today, when I figured I should do my due diligence before writing this, but it comes from a song. And then it was in basketball edits. And then that one kid did the gesture. And then it was <i>everywhere</i>. Of course, you could ask <i>why</i> it’s funny -- this isn’t satirical or anything like our dear friend Charlie’s tragic life after death. But I don’t think it’s that important, and not just because I struggle to understand myself. Some things are just funny and that’s it. Understanding why is the job of a [good] comedian, or a psychologist, or some other loser occupation. I’m happy to accept that. And when these kids go around doing the silly gesture and laughing about it, they are bonding. They are in on the joke. This is now part of their shared cultural experience. My God! They’re creating meaning!
+                            <br/><br/>
+                            You know what’s funny? My parents have been asking me what I’m passionate about for basically my entire life. Until recently, I could never answer. It felt like I’d never be able to answer. But I always knew there was an answer. Just because you can’t find it doesn’t mean it’s not there.
+                            <br/><br/>
+                            Even if you think the memes are meaningless, does that really reflect on the generation? These kids are going to grow up and see the world differently. That’s what happens when you grow up. They’re going to find out what they want to do with their life. Fleeting interest in memes like 6-7 isn’t indicative of the opposite. 
+                            <br/><br/>
+                            And so, when I turn to my right and am met with none other than <i>code rotted frutiger aero yams</i>, I do not sigh. I smile. Okay I do sigh, but then I smile, because the kids are doing what kids do when they’re kids. And the internet is not taking meaning away from them. It’s giving them a new meaning, and they’ll figure out what that is.
+                            <br/><br/>
+                            One day they’ll look back at 6-7 and cringe. It’s a rite of passage.
+                            <br/><br/>
+                            12/11/26
+                            <br/><br/>
+                            <span id="return" onclick="go_back();"><< Go back</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="entry" style="--accent: #ffd500;">
+                    <div class="header">
+                        <h1>the internet pt. 3</h1>
+                    </div>
+                    <div class="words">
+                        <p>
+                            When the internet first came about, no one knew how to make a website. So a lot of them were quite... bad. You probably have a picture in your head of what one of these sites might look like.
+                            <br/><br/>
+                            They were full of horribly formatted text, every background was a looping space gif and you could watch the images load on reload, and boy were there a lot of images. Modern websites have learned a thing or two, and nowadays are a lot cleaner. Except, I don’t like them. How devastating.
+                            <br/><br/>
+                            I’m talking single colors, usually white or black. Similar layouts. One big hero page with an image or video or something. Clean look, minimal. Of course it’s like this. Too many things and customers get confused. Just show them the thing you want them to buy!
+                            <br/><br/>
+                            This is a different kind of bad. Something so “good” it ends up being evil. An optimized website, one that follows all the <i>rules</i>. Because following the rules drives engagement, or whatever.
+                            <br/><br/>
+                            Alright, alright. If you’re a fan of the indie web, you’re probably wondering when I’m going to talk about it. And if you don’t know what that is, it’s just the ever-growing collection of personal websites people make. But this isn’t about why you should join the indie web, even though I’m definitely a fan. If you want to make your own website, go check out neocities.org. You’ll find that a ton of other people do too!
+                            <br/><br/>
+                            No, I’m here to talk about breaking the rules. Or at least, not being afraid to do so. The reason the indie web even exists is because people are looking back on a time when there weren’t rules, and you could do whatever you wanted on your website. That sounds perfect for a rebellion against the corporate internet. Though it’s probably a little less about making bad design choices and more about showing off your personality instead of sterilizing it.
+                            <br/><br/>
+                            The indie web has rules too. A fair amount of sites organize all their information in grids and tables, and feel like spruced up MySpace pages of yore. Plus, there’s a general attempt to imitate what once was. No one is locked into these things, but I call them “rules” because they almost seem like defining traits of these new indie websites.
+                            <br/><br/>
+                            I made my first website when I was in 5th grade. It was the first time I ever coded. I didn’t know what I was doing, and that was so exciting. Sublime Text 2 was my play place and there were <i>no rules</i>.
+                            <br/><br/>
+                            It’s fun to have free reign, and it’s fun to figure out what you like without being constrained. I understand wanting to follow principles of good design, but the true spirit of early websites to me was that they didn’t know what they were doing. Even in our imitations we’re trying to fix their messes, but we should be making our own messes. And then we iterate, and iterate, and finally get to our own, completely unique style. I guess you could say we make our own rules.
+                            <br/><br/>
+                            Maybe not everyone wants their own design style, and that’s fine, but at least ask yourself why these contemporary rules exist. Why do navigation bars always look like that? Does data need to be organized this way? You might find that certain decisions made to optimize user experience have a lot more fun alternatives.
+                            <br/><br/>
+                            (I like when navigation links are images on a background, kind of like in Microsoft Bob.)
+                            <br/><br/>
+                            (You should look up Microsoft Bob.)
+                            <br/><br/>
+                            I think rules are neither meant to be broken nor followed, but they’re at least meant to be questioned.
+                            <br/><br/>
+                            Maybe you don’t find that particularly profound as general art advice, but it’s the main reason I’m having so much fun developing this website, if that’s worth anything.
+                            <br/><br/>
+                            12/11/26
+                            <br/><br/>
+                            <span id="return" onclick="go_back();"><< Go back</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="entry" style="--accent: #7cde00;">
+                    <div class="header">
+                        <h1>the internet pt. 4</h1>
+                    </div>
+                    <div class="words">
+                        <p>
+                            I don’t have a lot of social media. I’ve never had Snapchat, for the same reason I never had Pokemon Go -- my age on my phone was too young and it wouldn't let me download the app back when it was getting popular. So I just never did. Thanks phone!
+                            <br/><br/>
+                            I <i>do</i> have Instagram. And I do scroll, but this isn’t about that. You’ve probably heard enough about that. What am I gonna do, convince you that it’s bad?
+                            <br/><br/>
+                            Posting... is not something I do. I have 0 posts on Instagram. This is because I don’t care to share details about my life online. My philosophy has always been that I’ll talk to my friends about what I’m doing and that’s how they’ll find out, so it just doesn’t matter. (I don’t judge people who <i>do</i> post or anything, this is just what I do.)
+                            <br/><br/>
+                            But posting does have a danger. Posts have likes. And likes are little pellets of validation! And everyone likes little pellets. I mean validation. You might expect some people to post exclusively <i>for</i> validation. It might even be encouraged.
+                            <br/><br/>
+                            This is not an analysis of big tech’s engagement trickery. But it doesn’t take much to notice <i>why</i> this is dangerous. Suddenly, people form unhealthy reliances on others for something that, in the grand scheme of things, doesn’t really matter all that much.
+                            <br/><br/>
+                            For us. We shouldn’t have to care.
+                            <br/><br/>
+                            Approval metrics matter for businesses. And YouTube videos. People who want to be discovered. People whose job it is to be engaging. People who then have to optimize for your attention in order to get paid. I’m okay with that.
+                            <br/><br/>
+                            But when everyone can get likes, I can’t help but wonder if regular people start to do things for likes too. Or get upset when they don’t get likes. Suddenly, like all those video essayists I talked about in previous articles, we’re the ones begging for attention, even if it’s not explicit.
+                            <br/><br/>
+                            I’m not above that. Truth is, I <i>do</i> post on Instagram. I just post stories, which go away after a day, though I keep them in a highlight on my page so you can see them whenever. It’s basically a post. But it’s not a post. But... whatever.
+                            <br/><br/>
+                            Not that it matters. Stories still get likes! And I like when my stories get likes. And when they don’t... it makes me more upset than I should be. It could be different for me. I post funny things, and comedy is important to me (and adjacent to my dream career) so I would like other people to find my stories funny.
+                            <br/><br/>
+                            The thing is, I post because I hope to make other people laugh. If likes didn’t exist I’d still post. If anything, the possibility of not getting many likes <i>discourages</i> me from posting. So yes, even though I like getting likes, I don’t like likes.
+                            <br/><br/>
+                            And let’s be clear: expressing approval or disapproval of something is fine. But that’s why we talk to each other. So we can understand what that really means, not reduce it to a number. Social media isn’t inherently evil or anything, but when it does stuff like this, it’s almost fundamentally unhealthy. Even if people have learned to deal with it.
+                            <br/><br/>
+                            Completely ignoring likes is hard. But, it’s good to keep a healthy distance from your internet presence, and, you know, have real conversations with people. This is my advice as someone trying to make it in this crazy world!
+                            <br/><br/>
+                            Or maybe I’m just insecure about my story posts. Who’s to say.
+                            <br/><br/>
+                            12/11/26
+                            <br/><br/>
+                            <span id="return" onclick="go_back();"><< Go back</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="entry" style="--accent: #0099ff;">
+                    <div class="header">
+                        <h1>the internet pt. 5</h1>
+                    </div>
+                    <div class="words">
+                        <p>
+                            “Attention is all you need.”
+                            <br/><br/>
+                            That’s the title of Google’s foundational AI research paper introducing the <i>transformer</i> to the world -- the T in ChatGPT. (Well, the second T). Attention here is just an algorithm for assigning varying weights to data -- in other words, determining what’s important.
+                            <br/><br/>
+                            Some of us are getting through college because of that paper. Or getting through life. You might even have a girlfriend because of that paper...?
+                            <br/><br/>
+                            ...
+                            <br/><br/>
+                            Anyways, now we’re all losing our jobs because of that paper! And everyone’s saying the internet sucks now, and it’s dead, according to some theory, and, and, I don’t know. But you’re feeling the effects. This is a weird time.
+                            <br/><br/>
+                            If you read in order, you’ve noticed that I’ve been trying to make the case for why the internet hasn’t turned into complete shit (and how we can still have fun with it). AI might currently be ruining the internet, but, just like everything else big tech wants us to use, it doesn’t have to take over our lives. Here’s how I make sure of that:
+                            <br/><br/>
+                            I don’t use it!
+                            <br/><br/>
+                            Okay, that’s not true. I’ve had it explain difficult concepts to me in school, make study guides, answer questions textbooks leave as “exercises to the reader,” etc. But beyond that, I really don’t use it.
+                            <br/><br/>
+                            The peculiar thing about AI, compared to a lot of other shitty tech things, is that it wants to do <i>everything</i> for you. It’s not a specific tool, for a specific purpose. It could take over if you let it. It’s parasitic in that way.
+                            <br/><br/>
+                            The appeal of a tool that thinks <i>for</i> you is understandable. You can offload some mental work, and focus on the things you want to focus on. You better have a good idea of what to focus on. You give everything up, and suddenly you’re one of those fat guys in WALL-E sitting in a chair all day being spoonfed what is best described as “adult sensory videos.”
+                            <br/><br/>
+                            It’s up to you to decide what to focus on. This is what I’ve decided:
+                            <br/><br/>
+                            We grow by learning. And I want to grow. So I try to figure things out by myself when I can. Using AI would be shooting myself in the foot.
+                            <br/><br/>
+                            My industry wants everyone so badly to use AI. The problem with this is that no one understands the code it spits out, unless they learned the stuff it’s doing. And if everyone stops learning, who’s going to make sure the AI’s code is right?
+                            <br/><br/>
+                            But it’s not even that. Is it really fulfilling to not have to do work at work? Why are you even working there? I want to learn how to write code because it’s fun. So I focus on writing code.
+                            <br/><br/>
+                            Some people ask AI for advice with relationships. This I will never understand. I talk to my friends when I need to sort something out or want advice. It’s dangerous to get too attached to the judgement-free robot, because you’re gonna forget how to deal with real-life relationships. Another thing you don’t have to learn. So I focus on people.
+                            <br/><br/>
+                            I don’t even know if I want to open the AI art can of worms right now. That could be a whole other post. But, I firmly believe art is introspective. It’s how we learn about ourselves. I fundamentally don’t understand having AI do it for you. So I focus on art.
+                            <br/><br/>
+                            If you never want to think again, you can do a lot with AI. Surely you don’t feel that way, though. Question is, what do you want to think about? What’s important to you?
+                            <br/><br/>
+                            This is a decision AI can’t make for you. It’s up to you.
+                            <br/><br/>
+                            I won’t tell you how to use AI, but I implore you to ask yourself that question before you do. What you choose to pay attention to dictates how you live your life. So, if you want to avoid AI psychosis and live a good and normal life, <i>attention is all you need</i>.
+                            <br/><br/>
+                            In fact, it’s all you have. Don’t give it away for free.
+                            <br/><br/>
+                            12/11/26
+                            <br/><br/>
+                            <span id="return" onclick="go_back();"><< Go back</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

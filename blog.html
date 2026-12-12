@@ -44,10 +44,10 @@
             li {
                 font-family: 'Tiny 5';
                 font-size: 2em;
-                padding: 0 0.5em;
+                padding: 0 0.5em; 
             }
-
-            li:hover {
+            
+            .note:hover {
                 cursor: pointer;
                 background-color: black;
                 color: var(--accent);
@@ -121,19 +121,19 @@
                     top: 0,
                     behavior: "instant",
                 });
-                document.querySelectorAll(".entry")[i].animate([
-                    {
-                        transform: "translateY(-50px)",
-                        opacity: 0,
-                    }, {
-                        transform: "translateY(0)",
-                        opacity: 1,
-                    }
-                ], {
-                    duration: 500,  
-                    fill: "forwards",
-                    easing: "ease-out",
-                });
+                // document.querySelectorAll(".entry")[i].animate([
+                //     {
+                //         transform: "translateY(-50px)",
+                //         opacity: 0,
+                //     }, {
+                //         transform: "translateY(0)",
+                //         opacity: 1,
+                //     }
+                // ], {
+                //     duration: 500,  
+                //     fill: "forwards",
+                //     easing: "ease-out",
+                // });
             }
 
             function go_back() {
@@ -148,11 +148,15 @@
     <body>
         <div class="container">
             <ul>
-                <li style="--accent: #ff0000;" onclick="open_note(0);">the internet pt. 1</li>
-                <li style="--accent: #ff8000;" onclick="open_note(1);">the internet pt. 2</li>
-                <li style="--accent: #ffd500;" onclick="open_note(2);">the internet pt. 3</li>
-                <li style="--accent: #7cde00;" onclick="open_note(3);">the internet pt. 4</li>
-                <li style="--accent: #0099ff;" onclick="open_note(4);">the internet pt. 5</li>
+                <li>&nbsp</li>
+                <li>&nbsp</li>
+                <li class="note" style="--accent: #ff0000;" onclick="open_note(0);">the internet pt. 1</li>
+                <li class="note" style="--accent: #ff8000;" onclick="open_note(1);">the internet pt. 2</li>
+                <li class="note" style="--accent: #ffd500;" onclick="open_note(2);">the internet pt. 3</li>
+                <li class="note" style="--accent: #7cde00;" onclick="open_note(3);">the internet pt. 4</li>
+                <li class="note" style="--accent: #0099ff;" onclick="open_note(4);">the internet pt. 5</li>
+                <li>&nbsp</li>
+                <li class="note" style="--accent: white;" onclick="window.location.href = 'index.html';"><< go back</li>
             </ul>
 
             <div id="entries">
